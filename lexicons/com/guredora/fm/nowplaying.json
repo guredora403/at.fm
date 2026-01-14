@@ -1,0 +1,72 @@
+{
+  "lexicon": 1,
+  "id": "com.guredora.atfm.nowplaying",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Now playing music information, following ListenBrainz 'playing_now' schema.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": ["track_metadata", "observed_at"],
+        "properties": {
+          "trackMetadata": {
+            "type": "object",
+            "required": ["artist_name", "track_name"],
+            "properties": {
+              "artist_name": { "type": "string" },
+              "track_name": { "type": "string" },
+              "release_name": { "type": "string" },
+              "additional_info": {
+                "type": "object",
+                "description": "Additional metadata, following ListenBrainz additional_info guidance.",
+                "properties": {
+                  "artist_mbids": {
+                    "type": "array",
+                    "items": { "type": "string", "minLength": 36, "maxLength": 36 }
+                  },
+                  "release_group_mbid": { "type": "string", "minLength": 36, "maxLength": 36 },
+                  "release_mbid": { "type": "string", "minLength": 36, "maxLength": 36 },
+                  "recording_mbid": { "type": "string", "minLength": 36, "maxLength": 36 },
+                  "track_mbid": { "type": "string", "minLength": 36, "maxLength": 36 },
+                  "work_mbids": {
+                    "type": "array",
+                    "items": { "type": "string", "minLength": 36, "maxLength": 36 }
+                  },
+                  "tracknumber": { "type": "integer" },
+                  "isrc": { "type": "string" },
+
+                  "spotify_id": { "type": "string", "format": "uri" },
+                  "origin_url": { "type": "string", "format": "uri" },
+
+                  "tags": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+
+                  "media_player": { "type": "string" },
+                  "media_player_version": { "type": "string" },
+                  "submission_client": { "type": "string" },
+                  "submission_client_version": { "type": "string" },
+                  "original_submission_client": { "type": "string" },
+
+                  "music_service": { "type": "string" },
+                  "music_service_name": { "type": "string" },
+
+                  "duration_ms": { "type": "integer", "minimum": 0 },
+                  "duration": { "type": "integer", "minimum": 0 },
+                  "duration_played": { "type": "integer", "minimum": 0 }
+                }
+              }
+            }
+          },
+
+          "observed_at": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
